@@ -139,26 +139,42 @@ print(out[0]["generated_text"].split("### Instruction:")[0].strip())
 
 ---
 
-## File Structure
-guardpulse-triage-multilingual/
-├── README.md                           # Full project overview, metrics, links & quickstart
-├── requirements.txt                    # Dependencies (torch, transformers, peft, accelerate, jinja2)
-├── inference.py                        # CLI entrypoint for single-report triage
-├── configs/
-│   └── training_config.json            # Exact AutoScientist LoRA & evaluation config
-├── src/
-│   ├── __init__.py                     # Package exports
-│   ├── model.py                        # Gemma 3 4B + LoRA loader & inference wrapper
-│   ├── schema.py                       # Strict 6-key JSON extractor & validator
-│   ├── evaluate.py                     # Batch JSONL evaluator (validity, schema, latency)
-│   └── renderer.py                     # Jinja2 renderer for prompts, Markdown & HTML
-├── templates/
-│   ├── chat_template.jinja             # Instruction frame for HF tokenizers
-│   ├── dispatch_report.md.jinja        # Markdown dispatch brief template
-│   └── incident_card.html.jinja        # Color-coded HTML incident card template
-└── examples/
-    └── sample_reports.jsonl            # Sample noisy emergency reports for testing
+## System Architecture
 
+<p align="center">
+  <img src="assets/aluro7in-guardpulse-triage-multilingual-diagram.jpg" alt="GuardPulse System Architecture Diagram" width="480" />
+</p>
+
+The repository is structured into four modular layers:
+
+1. **Batch Evaluation (`src/evaluate.py`):** Loads unstructured incident logs from `examples/sample_reports.jsonl`, runs predictions through the triage runtime, and writes structured evaluation outputs.
+2. **Triage Runtime (`inference.py`, `src/model.py`):** Loads `google/gemma-3-4b-pt` and merges the LoRA adapter (`Moi7/adaption_emergency_threat_triage`) to process raw emergency reports.
+3. **Output Validation (`src/schema.py`):** Parses raw generation text and enforces the strict 6-key JSON dispatch payload contract.
+4. **Dispatch Presentation (`src/renderer.py`, `templates/*.jinja`):** Renders validated payloads into instruction prompts (`chat_template.jinja`), Markdown briefs (`dispatch_report.md.jinja`), and color-coded HTML incident cards (`incident_card.html.jinja`).
+
+---
+
+## Evaluation Results
+
+| AutoScientist Win Rate (On-Domain) | General Win Rate (Out-of-Domain) |
+| :---: | :---: |
+| ![AutoScientist Win Rate](assets/win-rates.png) | ![General Win Rate](assets/domain-win-rates.png) |
+| **Base (`30%`) → Adapted (`70%`)** (+40 pts) | **Base (`39%`) → Adapted (`61%`)** (+22 pts) |
+
+---
+
+## Training Metrics (AutoScientist SFT + LoRA)
+
+### Loss Curve (Train vs. Validation)
+![Training and Validation Loss](assets/train-eval-loss.png)
+*Training loss trends down from ~1.5 to ~0.95 while validation loss stabilizes around ~1.19 across 3 epochs (~390 global steps), indicating steady convergence.*
+
+| Learning Rate Schedule (Cosine Decay) | Gradient Norm |
+| :---: | :---: |
+| ![Learning Rate Schedule](assets/train-eval-learning-rate.png) | ![Gradient Norm](assets/train-eval-gradient-norm.png) |
+| *Linear warmup to `5e-5` followed by cosine decay down to `5e-6`.* | *Bounded gradient spikes clipped at `max_grad_norm = 1` for stable convergence.* |
+
+```
 
 ## 👤 Author
 
