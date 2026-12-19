@@ -1,0 +1,42 @@
+{
+  "job_id": "8c8941bb-373f-4578-9557-73156a578da5",
+  "training_experiment_id": "e02fe432-ddd5-45a6-840f-cc0c6b505a10",
+  "original_model_name": "google/gemma-3-4b-pt",
+  "trained_model_name": "adaption_emergency_threat_triage",
+  "huggingface_repo": "Moi7/adaption_emergency_threat_triage",
+  "kaggle_model": "mohdowais7/guardpulse-slm",
+  "kaggle_dataset": "mohdowais7/adaption-emergency-threat-triage",
+  "training_method": "sft",
+  "training_type": "lora",
+  "data_format": "instruction",
+  "dataset_rows_trained": 19584,
+  "hyperparams": {
+    "lora_r": 32,
+    "lora_alpha": 64,
+    "lora_dropout": 0,
+    "n_epochs": 3,
+    "n_evals": 5,
+    "learning_rate": 0.00005,
+    "min_lr_ratio": 0.1,
+    "warmup_ratio": 0.1,
+    "weight_decay": 0.01,
+    "max_grad_norm": 1,
+    "lr_scheduler_type": "cosine",
+    "scheduler_num_cycles": 0.5,
+    "lora_trainable_modules": [
+      "q_proj",
+      "k_proj",
+      "v_proj",
+      "o_proj",
+      "gate_proj",
+      "up_proj",
+      "down_proj"
+    ]
+  },
+  "evaluation_results": {
+    "on_domain_win_rate_base": 0.30,
+    "on_domain_win_rate_adapted": 0.70,
+    "general_win_rate_base": 0.39,
+    "general_win_rate_adapted": 0.61
+  }
+}
