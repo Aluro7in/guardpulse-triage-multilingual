@@ -1,0 +1,13 @@
+{# GuardPulse SLM — Gemma 3 4B Instruction Chat Template #}
+{%- for message in messages -%}
+    {%- if message['role'] == 'system' -%}
+        {{- '### Instruction:\n' + message['content'].strip() + '\n\n' -}}
+    {%- elif message['role'] == 'user' -%}
+        {{- '### Instruction:\n' + message['content'].strip() + '\n\n' -}}
+    {%- elif message['role'] == 'assistant' -%}
+        {{- '### Response:\n' + message['content'].strip() + '\n' -}}
+    {%- endif -%}
+{%- endfor -%}
+{%- if add_generation_prompt -%}
+    {{- '### Response:\n' -}}
+{%- endif -%}
