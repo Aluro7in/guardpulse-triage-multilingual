@@ -139,6 +139,27 @@ print(out[0]["generated_text"].split("### Instruction:")[0].strip())
 
 ---
 
+## File Structure
+guardpulse-triage-multilingual/
+├── README.md                           # Full project overview, metrics, links & quickstart
+├── requirements.txt                    # Dependencies (torch, transformers, peft, accelerate, jinja2)
+├── inference.py                        # CLI entrypoint for single-report triage
+├── configs/
+│   └── training_config.json            # Exact AutoScientist LoRA & evaluation config
+├── src/
+│   ├── __init__.py                     # Package exports
+│   ├── model.py                        # Gemma 3 4B + LoRA loader & inference wrapper
+│   ├── schema.py                       # Strict 6-key JSON extractor & validator
+│   ├── evaluate.py                     # Batch JSONL evaluator (validity, schema, latency)
+│   └── renderer.py                     # Jinja2 renderer for prompts, Markdown & HTML
+├── templates/
+│   ├── chat_template.jinja             # Instruction frame for HF tokenizers
+│   ├── dispatch_report.md.jinja        # Markdown dispatch brief template
+│   └── incident_card.html.jinja        # Color-coded HTML incident card template
+└── examples/
+    └── sample_reports.jsonl            # Sample noisy emergency reports for testing
+
+
 ## 👤 Author
 
 **Mohd Owais**
