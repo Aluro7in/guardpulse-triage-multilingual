@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>GuardPulse Triage Card — {{ payload.severity }}</title>
+  <style>
+    body { font-family: system-ui, -apple-system, sans-serif; background: #0f172a; color: #e2e8f0; padding: 24px; }
+    .card { max-width: 640px; margin: 0 auto; background: #1e293b; border-radius: 12px; padding: 20px 24px; border-left: 6px solid
+      {% if payload.severity == 'P0_CRITICAL' %}#ef4444
+      {% elif payload.severity == 'P1_HIGH' %}#f97316
+      {% elif payload.severity == 'P2_MEDIUM' %}#eab308
+      {% else %}#22c55e{% endif %}; }
+    .badge { display: inline-block; padding: 4px 10px; border-radius: 999px; font-weight: 700; font-size: 12px; color: #fff; background:
+      {% if payload.severity == 'P0_CRITICAL' %}#dc2626
+      {% elif payload.severity == 'P1_HIGH' %}#ea580c
+      {% elif payload.severity == 'P2_MEDIUM' %}#ca8a04
+      {% else %}#16a34a{% endif %}; }
+    .meta { margin-top: 12px; font-size: 14px; color: #cbd5e1; }
+    .box { margin-top: 14px; background: #0f172a; padding: 12px 14px; border-radius: 8px; font-size: 14px; }
+    ul { margin: 6px 0 0; padding-left: 18px; }
+    .warn { color: #fbbf24; font-weight: 600; }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <span class="badge">{{ payload.severity }}</span>
+    <h2 style="margin: 10px 0 4px; text-transform: capitalize;">{{ payload.hazard_type | replace("_", " ") }}</h2>
+    <div class="meta">
+      <strong>Location:</strong> {{ payload.extracted_location if payload.extracted_location else "Unknown (null)" }}<br />
+      <strong>Human Verification:</strong>
+      {% if payload.requires_human_verification %}
+        <span class="warn">Required</span>
+      {% else %}
+        <span>Not required</span>
+      {% endif %}
+    </div>
+
+    <div class="box">
+      <strong>Recommended Action</strong>
+      <p style="margin: 6px 0 0;">{{ payload.recommended_action }}</p>
+    </div>
+
+    <div class="box">
+      <strong>Missing Critical Info</strong>
+      {% if payload.missing_critical_info %}
+      <ul>
+        {% for item in payload.missing_critical_info %}
+        <li>{{ item }}</li>
+        {% endfor %}
+      </ul>
+      {% else %}
+      <p style="margin: 6px 0 0; color: #94a3b8;">None</p>
+      {% endif %}
+    </div>
+  </div>
+</body>
+</html>
