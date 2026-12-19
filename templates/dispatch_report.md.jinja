@@ -1,0 +1,27 @@
+## Dispatch Triage Brief
+
+- **Severity:** `{{ payload.severity }}`
+- **Hazard Type:** `{{ payload.hazard_type }}`
+- **Extracted Location:** {{ payload.extracted_location if payload.extracted_location else "_Not specified (null)_" }}
+- **Human Verification Required:** {{ "YES — Verify before dispatch" if payload.requires_human_verification else "NO" }}
+
+### Recommended First-Response Action
+> {{ payload.recommended_action }}
+
+### Missing Critical Information
+{% if payload.missing_critical_info and payload.missing_critical_info | length > 0 -%}
+{% for item in payload.missing_critical_info -%}
+- [ ] {{ item }}
+{% endfor -%}
+{% else -%}
+- None reported.
+{% endif %}
+
+{% if raw_input is defined and raw_input -%}
+---
+**Original Field Report:**  
+`{{ raw_input }}`
+{% endif -%}
+{% if latency_seconds is defined -%}
+_Inference latency: {{ latency_seconds }}s_
+{% endif -%}
