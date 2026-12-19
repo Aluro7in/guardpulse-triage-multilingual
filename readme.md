@@ -142,7 +142,7 @@ print(out[0]["generated_text"].split("### Instruction:")[0].strip())
 ## System Architecture
 
 <p align="center">
-  <img src="assets/aluro7in-guardpulse-triage-multilingual-diagram.jpg" alt="GuardPulse System Architecture Diagram" width="480" />
+  <img src="assets/aluro7in-guardpulse-triage-multilingual-diagram.png" alt="GuardPulse System Architecture Diagram" width="480" />
 </p>
 
 The repository is structured into four modular layers:
