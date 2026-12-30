@@ -116,7 +116,7 @@ print(out[0]["generated_text"].split("### Instruction:")[0].strip())
 
 ---
 
-## 📂 Dataset & Adaption Pipeline
+##  📂 Dataset & Adaption Pipeline
 
 ### 1. Adaptive Data (`emergency_threat_triage`)
 * **Seed Dataset (`ed8fdc6e-97ae-4c35-81d3-9e9183713b07`):** 5,000 instruction-response pairs generated via **Invent a Dataset** (avg prompt: 24 words; avg completion: 65 words; Quality Score: **7.2 / Grade B**; Diversity Score: **0.35**).
