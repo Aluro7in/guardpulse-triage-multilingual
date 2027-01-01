@@ -114,6 +114,7 @@ print(out[0]["generated_text"].split("### Instruction:")[0].strip())
   * `learning_rate`: `5e-5` | `lr_scheduler_type`: `cosine` (`warmup_ratio`: `0.1`, `min_lr_ratio`: `0.1`, `scheduler_num_cycles`: `0.5`)
   * `weight_decay`: `0.01` | `max_grad_norm`: `1` | `train_on_inputs`: `false`
 
+
 ---
 
 ##  📂 Dataset & Adaption Pipeline
