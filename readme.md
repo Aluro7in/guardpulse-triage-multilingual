@@ -180,6 +180,6 @@ The repository is structured into four modular layers:
 ## 👤 Author
 
 **Mohd Owais**
-Built for the **Adaptive Intelligence Challenge** (HackCulture × Adaption), December 2026.
+
 
 *Note: Base model `google/gemma-3-4b-pt` is governed by Google's Gemma Terms of Use.*
